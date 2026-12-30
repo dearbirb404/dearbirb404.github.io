@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex,nofollow">
+  <title>玄叽的晚自习 · 训练记录</title>
+  <link rel="icon" href="./egg.svg">
+  <link rel="stylesheet" href="./night.css">
+  <script defer src="./archive.js"></script>
+</head>
+<body>
+<main id="room" data-look="idle">
+  <div class="scene" aria-hidden="true">
+    <img src="./doze.png" alt="" id="pose" width="1671" height="941">
+    <div class="sleep"><i>z</i><i>z</i><i>Z</i></div>
+  </div>
+  <header>
+    <div class="brand">
+      <img src="./egg.svg" width="50" height="49" alt="">
+      <div><h1>玄叽的<span>晚自习</span></h1><div class="signature">DEAR BIRB <b>✦</b> NIGHT STUDY</div></div>
+    </div>
+    <div class="now">
+      <span id="state" role="status">历史存档 · 无实时同步</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="source" id="wall">
+    <div class="head">
+      <h2 id="source">历史曲线</h2>
+      <button id="details" aria-haspopup="dialog" hidden>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 8C11 5 6 5 2 6v19c4-1 9-1 14 2 5-3 10-3 14-2V6c-4-1-9-1-14 2Zm0 0v19M7 12l4 1m-4 4 4 1m10-5 4-1m-4 6 4-1"/></svg>
+        训练详情
+      </button>
+    </div>
+    <div class="choose" hidden id="choose">
+      <button id="prior" aria-label="上一组曲线">‹</button>
+      <div class="select"><select id="runs" aria-label="选择训练曲线"></select></div>
+      <button id="next" aria-label="下一组曲线">›</button>
+    </div>
+    <div id="graph" hidden>
+      <svg id="plot" viewBox="0 0 500 240" role="slider" aria-label="按步次查看训练损失" aria-valuemin="1" aria-valuenow="1" tabindex="0"></svg>
+      <div class="readout">
+        <button id="prevPoint" aria-label="上一点">←</button>
+        <output id="point"><span id="step"></span><span>损失 <strong id="value"></strong></span></output>
+        <button id="nextPoint" aria-label="下一点">→</button>
+      </div>
+    </div>
+    <p id="notice" role="status"></p>
+    <div id="teach" role="note">
+      <svg viewBox="0 0 58 46" aria-hidden="true">
+        <g stroke="#774336" stroke-width="2" stroke-linejoin="round">
+          <path fill="#ffd993" d="M4 8 53 6 55 39 6 41Z"/>
+          <path fill="#fff1ce" d="M6 41 27 18 55 39Z"/>
+          <path fill="#fff6de" d="M4 8 28 27 53 6Z"/>
+          <circle cx="29" cy="25" r="7" fill="#ec714a"/>
+        </g>
+        <path fill="#ffedb2" d="M29 20q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5"/>
+      </svg>教玄叽说话 · 暂不收信
+    </div>
+    <noscript>请启用 JavaScript 查看训练记录。</noscript>
+  </section>
+</main>
+<dialog id="info" aria-labelledby="title">
+  <div id="close"><button aria-label="关闭" autofocus>×</button></div>
+  <p id="label">独立试验 · 历史记录</p>
+  <h2 id="title">玄叽的第一堂小课</h2>
+  <dl id="facts"></dl>
+  <p id="hint">各组独立测量，记录每步更新前的训练损失，单位为 nat / 目标词元。试验不计入玄叽的正式年龄。</p>
+</dialog>
+</body>
+</html>
